@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products | Shopify Product Classifier</title>
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f6f8;
+
+            color: #1f2937;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 18px 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .site-title {
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .search-area {
+
+            flex: 1;
+
+            max-width: 850px;
+
+            margin: 0 auto;
+
+            display: flex;
+        }
+
+
+        .search-area input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 13px 17px;
+
+            border: none;
+
+            outline: none;
+
+            font-size: 15px;
+
+            background: white;
+
+            color: #111827;
+
+            border-radius:
+                7px 0 0 7px;
+        }
+
+
+        .search-area button {
+
+            padding: 13px 24px;
+
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            border-radius:
+                0 7px 7px 0;
+        }
+
+
+        .search-area button:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        .upload-link {
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        .upload-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+
+            max-width: 1500px;
+
+            margin: 0 auto;
+
+            padding: 32px 30px 50px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .page-title h1 {
+
+            margin: 0;
+
+            font-size: 30px;
+
+            color: #111827;
+        }
+
+
+        .page-title p {
+
+            margin:
+                7px 0 0;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        .product-count {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           CATEGORY SECTION
+        ===================================================== */
+
+        .category-section {
+
+            background: white;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 14px;
+
+            padding: 22px 24px;
+
+            margin-bottom: 28px;
+
+            box-shadow:
+                0 2px 8px rgba(
+                    0,
+                    0,
+                    0,
+                    0.04
+                );
+        }
+
+
+        .category-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .category-header h2 {
+
+            margin: 0;
+
+            font-size: 20px;
+
+            color: #111827;
+        }
+
+
+        .category-header p {
+
+            margin:
+                5px 0 0;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        .clear-category {
+
+            color: #2563eb;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        .clear-category:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .category-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        .category-chip {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding:
+                9px 15px;
+
+            border-radius: 999px;
+
+            background: #f3f4f6;
+
+            border:
+                1px solid #e5e7eb;
+
+            color: #374151;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition:
+                all 0.2s ease;
+        }
+
+
+        .category-chip:hover {
+
+            background: #e5efff;
+
+            border-color: #2563eb;
+
+            color: #2563eb;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .category-chip.active {
+
+            background: #2563eb;
+
+            border-color: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           SEARCH RESULT
+        ===================================================== */
+
+        .search-result {
+
+            background: white;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 9px;
+
+            padding: 12px 15px;
+
+            margin-bottom: 22px;
+
+            color: #4b5563;
+
+            font-size: 14px;
+        }
+
+
+        .search-result strong {
+
+            color: #111827;
+        }
+
+
+        /* =====================================================
+           PRODUCTS GRID
+        ===================================================== */
+
+        .products-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(260px, 1fr)
+                );
+
+            gap: 22px;
+        }
+
+
+        /* =====================================================
+           PRODUCT CARD
+        ===================================================== */
+
+        .product-card {
+
+            background: white;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            flex-direction: column;
+
+            min-width: 0;
+
+            transition:
+                transform 0.18s ease,
+                box-shadow 0.18s ease;
+        }
+
+
+        .product-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 10px 28px rgba(
+                    0,
+                    0,
+                    0,
+                    0.09
+                );
+        }
+
+
+        /* =====================================================
+           PRODUCT IMAGE
+        ===================================================== */
+
+        /*
+           The image is now inside a link.
+
+           Clicking anywhere on the image opens:
+           product_detail/<product_id>/
+        */
+
+        .product-image-link {
+
+            display: block;
+
+            color: inherit;
+
+            text-decoration: none;
+        }
+
+
+        .product-image-link:hover {
+
+            text-decoration: none;
+        }
+
+
+        .product-image {
+
+            width: 100%;
+
+            height: 250px;
+
+            background: #f8fafc;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            border-bottom:
+                1px solid #eef0f3;
+
+            cursor: pointer;
+        }
+
+
+        .product-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 12px;
+
+            transition:
+                transform 0.2s ease;
+        }
+
+
+        .product-card:hover
+        .product-image img {
+
+            transform:
+                scale(1.03);
+        }
+
+
+        .product-image-link:hover
+        .product-image img {
+
+            transform:
+                scale(1.04);
+        }
+
+
+        .no-image {
+
+            color: #9ca3af;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           PRODUCT CONTENT
+        ===================================================== */
+
+        .product-content {
+
+            padding:
+                17px 17px 10px;
+
+            flex: 1;
+        }
+
+
+        .product-name {
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+
+            color: #111827;
+
+            margin-bottom: 8px;
+        }
+
+
+        .product-number {
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-bottom: 13px;
+        }
+
+
+        /* =====================================================
+           PRODUCT CATEGORY
+        ===================================================== */
+
+        .product-category-box {
+
+            margin-top: 13px;
+
+            padding-top: 13px;
+
+            border-top:
+                1px solid #eef0f3;
+        }
+
+
+        .product-category-label {
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.7px;
+
+            color: #6b7280;
+
+            text-transform: uppercase;
+
+            margin-bottom: 5px;
+        }
+
+
+        .product-category {
+
+            color: #111827;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            line-height: 1.4;
+        }
+
+
+        .product-subcategory {
+
+            margin-top: 3px;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            line-height: 1.4;
+        }
+
+
+        /* =====================================================
+           DETAILS BUTTON
+        ===================================================== */
+
+        .details-button {
+
+            display: block;
+
+            margin:
+                8px 17px 17px;
+
+            padding:
+                12px 15px;
+
+            text-align: center;
+
+            background: #2563eb;
+
+            color: white;
+
+            border-radius: 7px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .details-button:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* =====================================================
+           PAGINATION
+        ===================================================== */
+
+        .pagination {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-top: 38px;
+        }
+
+
+        .pagination a,
+        .pagination span {
+
+            padding:
+                9px 13px;
+
+            border-radius: 6px;
+
+            background: white;
+
+            border:
+                1px solid #d1d5db;
+
+            color: #374151;
+
+            font-size: 13px;
+
+            min-width: 38px;
+
+            text-align: center;
+        }
+
+
+        .pagination a:hover {
+
+            background: #2563eb;
+
+            border-color: #2563eb;
+
+            color: white;
+        }
+
+
+        .pagination .current {
+
+            background: #2563eb;
+
+            color: white;
+
+            border-color: #2563eb;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty {
+
+            background: white;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 65px 30px;
+
+            text-align: center;
+        }
+
+
+        .empty h2 {
+
+            margin:
+                0 0 10px;
+
+            color: #111827;
+        }
+
+
+        .empty p {
+
+            color: #6b7280;
+
+            margin-bottom: 20px;
+        }
+
+
+        .empty a {
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            header {
+
+                flex-wrap: wrap;
+            }
+
+
+            .site-title {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+
+            .search-area {
+
+                order: 2;
+
+                max-width: none;
+
+                width: 100%;
+            }
+
+
+            .upload-link {
+
+                margin: auto;
+            }
+
+
+            .products-grid {
+
+                grid-template-columns:
+                    repeat(
+                        auto-fill,
+                        minmax(230px, 1fr)
+                    );
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            header {
+
+                padding:
+                    15px 18px;
+
+                gap: 13px;
+            }
+
+
+            .site-title {
+
+                font-size: 19px;
+            }
+
+
+            main {
+
+                padding:
+                    22px 15px 40px;
+            }
+
+
+            .page-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 8px;
+            }
+
+
+            .page-title h1 {
+
+                font-size: 26px;
+            }
+
+
+            .category-section {
+
+                padding:
+                    18px;
+            }
+
+
+            .category-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+
+            .products-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        minmax(0, 1fr)
+                    );
+
+                gap: 12px;
+            }
+
+
+            .product-image {
+
+                height: 190px;
+            }
+
+
+            .product-content {
+
+                padding:
+                    13px 13px 8px;
+            }
+
+
+            .product-name {
+
+                font-size: 14px;
+            }
+
+
+            .product-number {
+
+                font-size: 11px;
+            }
+
+
+            .details-button {
+
+                margin:
+                    6px 13px 13px;
+
+                padding:
+                    10px 8px;
+
+                font-size: 12px;
+            }
+        }
+
+
+        @media (max-width: 420px) {
+
+            .products-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .product-image {
+
+                height: 230px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="site-title">
+        Shopify Product Classifier
+    </div>
+
+
+    <form
+        method="GET"
+        action="/"
+        class="search-area"
+    >
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search_query }}"
+            placeholder="Search products, model numbers, categories..."
+            autocomplete="off"
+        >
+
+
+        {% if selected_category %}
+
+            <input
+                type="hidden"
+                name="category"
+                value="{{ selected_category }}"
+            >
+
+        {% endif %}
+
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <a
+        href="{% url 'upload_products' %}"
+        class="upload-link"
+    >
+        Upload Products
+    </a>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+    <!-- =================================================
+         PAGE HEADER
+    ================================================== -->
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            {% if search_query %}
+
+                <h1>
+                    Search Results
+                </h1>
+
+                <p>
+                    Products matching your search
+                </p>
+
+            {% elif selected_category %}
+
+                <h1>
+                    {{ selected_category }}
+                </h1>
+
+                <p>
+                    Products in this category
+                </p>
+
+            {% else %}
+
+                <h1>
+                    Product Catalogue
+                </h1>
+
+                <p>
+                    Browse the complete product catalogue
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="product-count">
+
+            {{ total_products }}
+
+            product{{ total_products|pluralize }}
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         CATEGORY SECTION
+    ================================================== -->
+
+    <div class="category-section">
+
+        <div class="category-header">
+
+            <div>
+
+                <h2>
+                    Product Categories
+                </h2>
+
+                <p>
+                    Browse products by company category
+                </p>
+
+            </div>
+
+
+            {% if selected_category %}
+
+                <a
+                    href="/{% if search_query %}?search={{ search_query|urlencode }}{% endif %}"
+                    class="clear-category"
+                >
+                    Clear Filter
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="category-list">
+
+
+            <!-- ALL PRODUCTS -->
+
+            <a
+                href="/{% if search_query %}?search={{ search_query|urlencode }}{% endif %}"
+                class="
+                    category-chip
+                    {% if not selected_category %}
+                        active
+                    {% endif %}
+                "
+            >
+                All Products
+            </a>
+
+
+            <!-- COMPANY CATEGORIES -->
+
+            {% for category in categories %}
+
+                <a
+                    href="?category={{ category|urlencode }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}"
+                    class="
+                        category-chip
+                        {% if selected_category == category %}
+                            active
+                        {% endif %}
+                    "
+                >
+                    {{ category }}
+                </a>
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SEARCH RESULT MESSAGE
+    ================================================== -->
+
+    {% if search_query %}
+
+        <div class="search-result">
+
+            Showing
+
+            <strong>
+                {{ total_products }}
+            </strong>
+
+            product{{ total_products|pluralize }}
+
+            for
+
+            <strong>
+                "{{ search_query }}"
+            </strong>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         PRODUCTS
+    ================================================== -->
+
+    {% if products %}
+
+
+        <div class="products-grid">
+
+
+            {% for product in products %}
+
+
+                <div class="product-card">
+
+
+                    <!-- =================================
+                         PRODUCT IMAGE
+                    ================================== -->
+
+                    <!--
+                        Clicking the product image now
+                        opens the product detail page.
+                    -->
+
+                    <a
+                        href="{% url 'product_detail' product.id %}"
+                        class="product-image-link"
+                        aria-label="View {{ product.name }} details"
+                    >
+
+                        <div class="product-image">
+
+
+                            {% if product.image_1 %}
+
+                                <img
+                                    src="{{ product.image_1 }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% elif product.image_2 %}
+
+                                <img
+                                    src="{{ product.image_2 }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% elif product.image_3 %}
+
+                                <img
+                                    src="{{ product.image_3 }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% elif product.image_4 %}
+
+                                <img
+                                    src="{{ product.image_4 }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% elif product.image_5 %}
+
+                                <img
+                                    src="{{ product.image_5 }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="no-image">
+                                    No image available
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- =================================
+                         PRODUCT CONTENT
+                    ================================== -->
+
+                    <div class="product-content">
+
+
+                        <div class="product-name">
+
+                            {{ product.name }}
+
+                        </div>
+
+
+                        {% if product.product_number %}
+
+                            <div class="product-number">
+
+                                Product #
+
+                                {{ product.product_number }}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- =============================
+                             CATEGORY
+                        ============================== -->
+
+                        <div class="product-category-box">
+
+
+                            <div class="product-category-label">
+
+                                Company Category
+
+                            </div>
+
+
+                            {% if product.category %}
+
+                                <div class="product-category">
+
+                                    {{ product.category }}
+
+                                </div>
+
+                            {% else %}
+
+                                <div class="product-category">
+
+                                    Uncategorized
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if product.sub_category %}
+
+                                <div class="product-subcategory">
+
+                                    {{ product.sub_category }}
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- =================================
+                         PRODUCT DETAILS BUTTON
+                    ================================== -->
+
+                    <a
+                        href="{% url 'product_detail' product.id %}"
+                        class="details-button"
+                    >
+                        View Product Details
+                    </a>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             PAGINATION
+        ================================================== -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+
+            <div class="pagination">
+
+
+                {% if page_obj.has_previous %}
+
+                    <a
+                        href="?{% if search_query %}search={{ search_query|urlencode }}&{% endif %}{% if selected_category %}category={{ selected_category|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}"
+                    >
+                        Previous
+                    </a>
+
+                {% endif %}
+
+
+                {% for page_number in page_obj.paginator.page_range %}
+
+
+                    {% if page_number == page_obj.number %}
+
+                        <span class="current">
+
+                            {{ page_number }}
+
+                        </span>
+
+
+                    {% elif page_number >= page_obj.number|add:"-2" and page_number <= page_obj.number|add:"2" %}
+
+                        <a
+                            href="?{% if search_query %}search={{ search_query|urlencode }}&{% endif %}{% if selected_category %}category={{ selected_category|urlencode }}&{% endif %}page={{ page_number }}"
+                        >
+                            {{ page_number }}
+                        </a>
+
+                    {% endif %}
+
+
+                {% endfor %}
+
+
+                {% if page_obj.has_next %}
+
+                    <a
+                        href="?{% if search_query %}search={{ search_query|urlencode }}&{% endif %}{% if selected_category %}category={{ selected_category|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}"
+                    >
+                        Next
+                    </a>
+
+                {% endif %}
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             NO PRODUCTS
+        ================================================== -->
+
+        <div class="empty">
+
+            <h2>
+                No products found
+            </h2>
+
+
+            {% if search_query %}
+
+                <p>
+
+                    No products matched
+
+                    "<strong>
+                        {{ search_query }}
+                    </strong>".
+
+                </p>
+
+            {% elif selected_category %}
+
+                <p>
+
+                    There are no products in
+
+                    "<strong>
+                        {{ selected_category }}
+                    </strong>".
+
+                </p>
+
+            {% endif %}
+
+
+            <a href="/">
+                View All Products
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+</body>
+
+</html>

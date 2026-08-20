@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ product.name }} | Product Details
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        :root {
+
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+
+            --dark: #111827;
+
+            --text: #1f2937;
+
+            --muted: #6b7280;
+
+            --border: #e5e7eb;
+
+            --background: #f5f7fb;
+
+            --white: #ffffff;
+
+            --success: #059669;
+
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: var(--background);
+
+            color: var(--text);
+
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+
+            height: 70px;
+
+            background: var(--dark);
+
+            color: white;
+
+            padding: 0 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+        .site-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+        }
+
+
+        .back-link {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            padding: 9px 14px;
+
+            border: 1px solid rgba(255,255,255,0.25);
+
+            border-radius: 7px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .back-link:hover {
+
+            background: rgba(255,255,255,0.1);
+
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+
+            width: min(1450px, calc(100% - 50px));
+
+            margin: 0 auto;
+
+            padding: 30px 0 60px;
+
+        }
+
+
+        /* =========================
+           BREADCRUMB
+        ========================= */
+
+        .breadcrumb {
+
+            margin-bottom: 20px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+
+        .breadcrumb a {
+
+            color: var(--primary);
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================
+           MAIN PRODUCT CARD
+        ========================= */
+
+        .product-container {
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(450px, 48%)
+                minmax(0, 52%);
+
+            box-shadow:
+                0 8px 30px rgba(15,23,42,0.05);
+
+        }
+
+
+        /* =========================
+           IMAGE AREA
+        ========================= */
+
+        .image-section {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #f8fafc,
+                    #eef2f7
+                );
+
+            padding: 28px;
+
+            border-right: 1px solid var(--border);
+
+        }
+
+
+        .main-image {
+
+            width: 100%;
+
+            height: 520px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+        }
+
+
+        .main-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 20px;
+
+        }
+
+
+        .no-image {
+
+            color: #9ca3af;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           THUMBNAILS
+        ========================= */
+
+        .thumbnail-container {
+
+            display: flex;
+
+            gap: 9px;
+
+            margin-top: 15px;
+
+            overflow-x: auto;
+
+            padding: 2px 2px 8px;
+
+        }
+
+
+        .thumbnail {
+
+            flex: 0 0 72px;
+
+            width: 72px;
+
+            height: 72px;
+
+            background: white;
+
+            border: 2px solid var(--border);
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            padding: 3px;
+
+            transition: 0.15s;
+
+        }
+
+
+        .thumbnail:hover {
+
+            border-color: #93c5fd;
+
+        }
+
+
+        .thumbnail.active {
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 2px rgba(37,99,235,0.12);
+
+        }
+
+
+        .thumbnail img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+        }
+
+
+        /* =========================
+           DETAILS AREA
+        ========================= */
+
+        .details-section {
+
+            padding: 34px;
+
+            min-width: 0;
+
+        }
+
+
+        .product-name {
+
+            margin: 0 0 9px;
+
+            font-size: 31px;
+
+            line-height: 1.25;
+
+            color: #111827;
+
+        }
+
+
+        .product-number {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .product-number strong {
+
+            color: #374151;
+
+        }
+
+
+        /* =========================
+           CATEGORY CARD
+        ========================= */
+
+        .category-box {
+
+            background: #eff6ff;
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 10px;
+
+            padding: 16px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .category-title {
+
+            color: #1d4ed8;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.8px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .category-value {
+
+            color: #1e3a8a;
+
+            font-size: 15px;
+
+            line-height: 1.55;
+
+        }
+
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        .section {
+
+            margin-top: 26px;
+
+            padding-top: 24px;
+
+            border-top: 1px solid var(--border);
+
+        }
+
+
+        .section h2 {
+
+            margin: 0 0 15px;
+
+            font-size: 19px;
+
+            color: #111827;
+
+        }
+
+
+        .description {
+
+            color: #4b5563;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            white-space: pre-line;
+
+        }
+
+
+        /* =========================
+           INFORMATION GRID
+        ========================= */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            background: white;
+
+        }
+
+
+        .info-item {
+
+            padding: 15px 16px;
+
+            border-bottom: 1px solid var(--border);
+
+            min-width: 0;
+
+        }
+
+
+        .info-item:nth-child(odd) {
+
+            border-right: 1px solid var(--border);
+
+        }
+
+
+        .info-label {
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            color: #6b7280;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .info-value {
+
+            font-size: 14px;
+
+            color: #111827;
+
+            line-height: 1.5;
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+        /* =========================
+           SHOPIFY CLASSIFICATION
+        ========================= */
+
+        .classification {
+
+            margin-top: 28px;
+
+            background: #f0fdf4;
+
+            border: 1px solid #bbf7d0;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+        }
+
+
+        .classification-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .classification h2 {
+
+            margin: 0;
+
+            font-size: 18px;
+
+            color: #166534;
+
+        }
+
+
+        .classification-badge {
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .classification-row {
+
+            padding: 10px 0;
+
+            border-top: 1px solid #dcfce7;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .classification-label {
+
+            display: block;
+
+            color: #166534;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 1050px) {
+
+            .product-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .image-section {
+
+                border-right: none;
+
+                border-bottom: 1px solid var(--border);
+
+            }
+
+
+            .main-image {
+
+                height: 470px;
+
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            header {
+
+                padding: 0 18px;
+
+            }
+
+
+            .site-title {
+
+                font-size: 17px;
+
+            }
+
+
+            main {
+
+                width: calc(100% - 24px);
+
+                padding-top: 18px;
+
+            }
+
+
+            .image-section {
+
+                padding: 15px;
+
+            }
+
+
+            .details-section {
+
+                padding: 20px;
+
+            }
+
+
+            .main-image {
+
+                height: 350px;
+
+            }
+
+
+            .product-name {
+
+                font-size: 25px;
+
+            }
+
+
+            .info-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .info-item:nth-child(odd) {
+
+                border-right: none;
+
+            }
+
+
+            .back-link {
+
+                font-size: 12px;
+
+                padding: 7px 9px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="site-title">
+        Shopify Product Classifier
+    </div>
+
+
+    <a
+        href="/"
+        class="back-link"
+    >
+        ← Back to Products
+    </a>
+
+</header>
+
+
+
+<main>
+
+
+    <div class="breadcrumb">
+
+        <a href="/">
+            Products
+        </a>
+
+        <span>
+            /
+        </span>
+
+        Product Details
+
+    </div>
+
+
+
+    <div class="product-container">
+
+
+        <!-- =========================
+             IMAGE GALLERY
+        ========================== -->
+
+        <div class="image-section">
+
+
+            <div
+                class="main-image"
+                id="mainImageContainer"
+            >
+
+                {% if product.image_1 %}
+
+                    <img
+                        id="mainImage"
+                        src="{{ product.image_1 }}"
+                        alt="{{ product.name }}"
+                    >
+
+                {% elif product.image_2 %}
+
+                    <img
+                        id="mainImage"
+                        src="{{ product.image_2 }}"
+                        alt="{{ product.name }}"
+                    >
+
+                {% elif product.image_3 %}
+
+                    <img
+                        id="mainImage"
+                        src="{{ product.image_3 }}"
+                        alt="{{ product.name }}"
+                    >
+
+                {% else %}
+
+                    <div class="no-image">
+                        No image available
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <div class="thumbnail-container">
+
+
+                {% if product.image_1 %}
+
+                    <div
+                        class="thumbnail active"
+                        onclick="changeImage('{{ product.image_1|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_1 }}"
+                            alt="Product image 1"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_2 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_2|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_2 }}"
+                            alt="Product image 2"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_3 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_3|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_3 }}"
+                            alt="Product image 3"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_4 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_4|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_4 }}"
+                            alt="Product image 4"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_5 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_5|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_5 }}"
+                            alt="Product image 5"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_6 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_6|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_6 }}"
+                            alt="Product image 6"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_7 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_7|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_7 }}"
+                            alt="Product image 7"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_8 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_8|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_8 }}"
+                            alt="Product image 8"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_9 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_9|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_9 }}"
+                            alt="Product image 9"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+
+                {% if product.image_10 %}
+
+                    <div
+                        class="thumbnail"
+                        onclick="changeImage('{{ product.image_10|escapejs }}', this)"
+                    >
+
+                        <img
+                            src="{{ product.image_10 }}"
+                            alt="Product image 10"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             DETAILS
+        ========================== -->
+
+        <div class="details-section">
+
+
+            <h1 class="product-name">
+                {{ product.name }}
+            </h1>
+
+
+            {% if product.product_number %}
+
+                <div class="product-number">
+
+                    Product Number:
+
+                    <strong>
+                        {{ product.product_number }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="category-box">
+
+                <div class="category-title">
+                    COMPANY CATEGORY
+                </div>
+
+                <div class="category-value">
+
+                    {% if product.category %}
+                        {{ product.category }}
+                    {% else %}
+                        Uncategorized
+                    {% endif %}
+
+
+                    {% if product.sub_category %}
+
+                        <br>
+
+                        <strong>
+                            {{ product.sub_category }}
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            {% if product.description %}
+
+                <div class="section">
+
+                    <h2>
+                        Description
+                    </h2>
+
+                    <div class="description">
+                        {{ product.description }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="section">
+
+                <h2>
+                    Product Information
+                </h2>
+
+
+                <div class="info-grid">
+
+
+                    {% if product.model_number %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Model Number
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.model_number }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.materials %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Materials
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.materials }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.product_color %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Color
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.product_color }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.color_collection %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Color Collection
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.color_collection }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.collection_name %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Collection
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.collection_name }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.product_dimensions %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Dimensions
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.product_dimensions }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.product_weight %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Product Weight
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.product_weight }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.assembly_required %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Assembly Required
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.assembly_required }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.is_set %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Set
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.is_set }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.stackable %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Stackable
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.stackable }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.country_of_origin %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Country Of Origin
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.country_of_origin }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.shipping_method %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Shipping Method
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.shipping_method }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.total_box_count %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Total Box Count
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.total_box_count }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.pallet_count %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Pallet Count
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.pallet_count }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.shipping_weight %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Shipping Weight
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.shipping_weight }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.total_cbm %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Total CBM
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.total_cbm }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if product.package_dimensions %}
+
+                        <div class="info-item">
+
+                            <div class="info-label">
+                                Package Dimensions
+                            </div>
+
+                            <div class="info-value">
+                                {{ product.package_dimensions }}
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SHOPIFY CLASSIFICATION -->
+
+            {% if classification %}
+
+                <div class="classification">
+
+
+                    <div class="classification-header">
+
+                        <h2>
+                            Shopify Classification
+                        </h2>
+
+                        <span class="classification-badge">
+                            Classified
+                        </span>
+
+                    </div>
+
+
+
+                    {% if classification.category %}
+
+                        <div class="classification-row">
+
+                            <span class="classification-label">
+                                Shopify Category
+                            </span>
+
+                            {{ classification.category }}
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    {% if classification.confidence %}
+
+                        <div class="classification-row">
+
+                            <span class="classification-label">
+                                Confidence
+                            </span>
+
+                            {{ classification.confidence }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+    function changeImage(imageUrl, thumbnail) {
+
+        const mainImage =
+            document.getElementById("mainImage");
+
+
+        if (!mainImage) {
+            return;
+        }
+
+
+        mainImage.src = imageUrl;
+
+
+        const thumbnails =
+            document.querySelectorAll(".thumbnail");
+
+
+        thumbnails.forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
+
+
+        thumbnail.classList.add("active");
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
